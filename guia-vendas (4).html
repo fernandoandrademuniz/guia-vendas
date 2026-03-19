@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Estratégico de Vendas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #0a1628;
+  --navy2:  #142240;
+  --sky:    #0284c7;
+  --accent: #0ea5e9;
+  --cyan:   #22d3ee;
+  --gold:   #f59e0b;
+  --amber:  #fbbf24;
+  --green:  #10b981;
+  --rose:   #f43f5e;
+  --violet: #8b5cf6;
+  --surface:#f0f4f8;
+  --card:   #ffffff;
+  --border: #dde4ed;
+  --text:   #0f172a;
+  --muted:  #64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text);line-height:1.6;overflow-x:hidden}
+.font-display{font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em}
+.font-serif{font-family:'DM Serif Display',serif}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--cyan),var(--green));z-index:9999;transition:width .15s ease;width:0}
+#nav{position:sticky;top:0;z-index:500;background:rgba(10,22,40,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);padding:.6rem 1.5rem}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;color:#fff;letter-spacing:.1em;white-space:nowrap;opacity:.9}
+.nav-links{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
+.nav-pill{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.35rem .85rem;border-radius:999px;color:rgba(255,255,255,.55);transition:all .2s;white-space:nowrap;border:1px solid transparent}
+.nav-pill:hover,.nav-pill.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav-pill.sp{background:rgba(14,165,233,.15);color:var(--accent);border-color:rgba(14,165,233,.3)}
+.nav-pill.sp:hover{background:var(--accent);color:#fff}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#0d2042 50%,#092060 100%);padding:4rem 1.5rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(14,165,233,.07) 1px,transparent 1px);background-size:32px 32px}
+.hero::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:60px;background:var(--surface);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-tag{display:inline-flex;align-items:center;gap:.4rem;background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.35);border-radius:999px;padding:.3rem 1rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);color:#fff;letter-spacing:.04em;line-height:.95;margin-bottom:1rem}
+.hero h1 em{color:var(--cyan);font-style:normal}
+.hero-sub{color:rgba(255,255,255,.65);font-size:1rem;max-width:520px;margin:0 auto 2rem}
+.hero-btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--accent),var(--sky));color:#fff;font-weight:700;font-size:.9rem;padding:.85rem 2rem;border-radius:999px;border:none;cursor:pointer;transition:all .25s;text-decoration:none;box-shadow:0 8px 24px rgba(14,165,233,.4)}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,165,233,.5)}
+.hero-btn-g{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:.9rem;padding:.85rem 2rem;border-radius:999px;cursor:pointer;transition:all .25s}
+.hero-btn-g:hover{background:rgba(255,255,255,.15)}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;gap:2rem;margin-top:3rem;position:relative;z-index:1}
+.hero-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#fff;letter-spacing:.05em;line-height:1}
+.hero-stat-label{font-size:.7rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;text-align:center}
+.chapter{display:flex;align-items:center;gap:1rem;padding:1rem 1.75rem;border-radius:1rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.chapter-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;color:rgba(255,255,255,.15);position:absolute;right:1.5rem;top:.1rem;letter-spacing:.04em}
+.chapter-tag{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:.15rem}
+.chapter-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:#fff;line-height:1}
+.chapter-sub{font-size:.8rem;color:rgba(255,255,255,.6);margin-top:.2rem}
+.ch1{background:linear-gradient(135deg,#1e3a5f,#1a3a8f)}
+.ch2{background:linear-gradient(135deg,#065f46,#047857)}
+.ch3{background:linear-gradient(135deg,#4c1d95,#6d28d9)}
+.ch4{background:linear-gradient(135deg,#7f1d1d,#b91c1c)}
+.ch5{background:linear-gradient(135deg,#78350f,#b45309)}
+.ch6{background:linear-gradient(135deg,#0e4d6b,#0369a1)}
+.card{background:var(--card);border-radius:.875rem;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.card-hov{transition:transform .25s,box-shadow .25s}
+.card-hov:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.12)}
+.c-accent{border-top:3px solid var(--accent)}.c-gold{border-top:3px solid var(--gold)}.c-green{border-top:3px solid var(--green)}.c-rose{border-top:3px solid var(--rose)}
+section{padding:2.5rem 0}
+.sw{max-width:1280px;margin:0 auto;padding:0 1.25rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.ai-box{background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1.5px solid #bae6fd;border-radius:1rem;padding:1.5rem}
+.ai-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--navy);color:var(--cyan);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;margin-bottom:.65rem}
+.ai-result{background:#fff;border:1px solid var(--border);border-radius:.75rem;padding:1.1rem 1.35rem;font-size:.875rem;color:var(--text);line-height:1.75}
+.ai-result h1,.ai-result h2,.ai-result h3{font-family:'DM Sans',sans-serif;font-weight:700;color:var(--navy);margin:.9rem 0 .35rem}
+.ai-result h1{font-size:1.02rem}.ai-result h2{font-size:.95rem}.ai-result h3{font-size:.9rem}
+.ai-result strong{color:var(--navy);font-weight:700}.ai-result em{font-style:italic;color:var(--muted)}
+.ai-result ul,.ai-result ol{padding-left:1.35rem;margin:.45rem 0}.ai-result li{margin-bottom:.25rem}
+.ai-result p{margin-bottom:.55rem}.ai-result code{background:#f1f5f9;padding:.1rem .35rem;border-radius:.25rem;font-family:monospace;font-size:.82em}
+.ai-result blockquote{border-left:3px solid var(--accent);padding-left:.9rem;color:var(--muted);font-style:italic}
+.fl{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.35rem}
+.fh{font-size:.68rem;color:var(--muted);margin-top:.2rem}
+.fi{width:100%;padding:.7rem 1rem;border:1.5px solid var(--border);border-radius:.55rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+.btn-p{background:linear-gradient(135deg,var(--sky),#0369a1);color:#fff;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.875rem;padding:.8rem 1.5rem;border-radius:.55rem;border:none;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:all .25s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(2,132,199,.35)}
+.btn-cp{background:#f1f5f9;border:1px solid var(--border);border-radius:.35rem;padding:.3rem .75rem;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.btn-cp:hover{background:#e0f2fe;color:var(--sky)}
+.ldr{width:1.75rem;height:1.75rem;border:3px solid #bfdbfe;border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sb{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.15rem;background:#f0f9ff;border:none;cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif;border-radius:.5rem}
+.sb:hover{background:#e0f2fe}
+.sc{border-left:3px solid var(--accent);margin:.2rem 0 .2rem .85rem;padding:.75rem .9rem;font-size:.85rem;color:var(--muted)}
+.ob{background:#fff;border:1.5px solid var(--border);border-radius:.65rem;padding:.85rem;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.85rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center}
+.ob:hover{border-color:var(--accent);color:var(--sky);transform:translateY(-2px);box-shadow:0 4px 12px rgba(14,165,233,.12)}
+.ob.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.or{display:none;padding:1.1rem;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-radius:.65rem;border:1px solid #bae6fd;margin-top:.4rem}
+/* ── FUNNEL CALC ── */
+.cw{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);border-radius:1.25rem;padding:1.75rem;box-shadow:0 16px 48px rgba(0,0,0,.25)}
+.cw .fi{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff}
+.cw .fi::placeholder{color:rgba(255,255,255,.3)}
+.cw .fl{color:rgba(255,255,255,.5)}
+.cw .fh{color:rgba(255,255,255,.3)}
+.fs{text-align:center;padding:.65rem .4rem;flex:1;min-width:72px}
+.fs-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;line-height:1}
+.fs-lbl{font-size:.58rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.45);margin-top:.12rem}
+.fs-sub{font-size:.6rem;color:rgba(255,255,255,.35);margin-top:.08rem}
+.fa{color:rgba(255,255,255,.2);font-size:1.1rem;padding:0 .15rem;align-self:center;flex-shrink:0}
+.fh1{background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.3);border-radius:.6rem}
+.fh1 .fs-num{color:var(--cyan)}
+.fw{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:.6rem}
+.fw .fs-num{color:#6ee7b7}
+.cs{font-size:.78rem;color:rgba(255,255,255,.55);text-align:center;font-style:italic;line-height:1.6;margin-top:1rem;padding:.65rem .9rem;background:rgba(255,255,255,.05);border-radius:.45rem;min-height:2rem}
+.mc{border-radius:.65rem;padding:1rem;text-align:center;border:1px solid var(--border)}
+.star{cursor:pointer;font-size:1.8rem;color:#cbd5e1;transition:color .15s}
+.star:hover,.star.on{color:var(--gold)}
+#profile-badge{position:fixed;bottom:1.25rem;right:1.25rem;z-index:400;background:var(--navy);color:#fff;border-radius:999px;padding:.55rem 1.05rem .55rem .8rem;display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.3);transition:transform .2s}
+#profile-badge:hover{transform:scale(1.05)}
+.mb{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);z-index:600;display:flex;align-items:center;justify-content:center;padding:1rem}
+.mb-box{background:#fff;border-radius:1.25rem;width:100%;max-width:520px;box-shadow:0 32px 80px rgba(0,0,0,.25);overflow:hidden}
+.mb-head{background:linear-gradient(135deg,var(--navy),#1a3566);padding:1.4rem 1.75rem;color:#fff}
+.mb-body{padding:1.4rem 1.75rem;display:flex;flex-direction:column;gap:.9rem}
+.mb-lg{max-width:900px;max-height:90vh;display:flex;flex-direction:column}
+.mb-lg-body{overflow-y:auto;padding:1.5rem 1.75rem;flex:1}
+.hm{display:none!important}
+.st{padding:.6rem 0;border-bottom:2px solid transparent;font-weight:700;font-size:.78rem;cursor:pointer;color:var(--muted);transition:all .2s;white-space:nowrap}
+.st.active{border-color:var(--accent);color:var(--sky)}
+.sc-c{font-size:.87rem;line-height:1.75}.sc-c p{margin-bottom:.55rem}
+.hl{border-left:3px solid var(--accent);background:#f0f9ff;border-radius:0 .45rem .45rem 0;padding:.75rem 1rem}
+.hl-g{border-left-color:var(--green);background:#f0fdf4}
+.hl-a{border-left-color:var(--gold);background:#fffbeb}
+.hl-r{border-left-color:var(--rose);background:#fff1f2}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.cw2{position:relative;height:240px}
+.sr{display:flex;align-items:center;gap:.65rem;padding:.6rem .8rem;background:#f8fafc;border-radius:.45rem;font-size:.875rem}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" class="mb hm">
+  <div class="mb-box">
+    <div class="mb-head">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.05em;margin-bottom:.15rem">👤 Seu Perfil Comercial</div>
+      <p style="font-size:.78rem;opacity:.6">Personaliza todas as respostas da IA para o seu negócio.</p>
+    </div>
+    <div class="mb-body">
+      <div><label class="fl">Seu Nome</label><input id="pName" type="text" placeholder="Ex: Fernando Muniz" class="fi"></div>
+      <div><label class="fl">Empresa / Marca</label><input id="pCompany" type="text" placeholder="Ex: FM Consultoria Comercial" class="fi"></div>
+      <div><label class="fl">Produto / Serviço</label><input id="pProduct" type="text" placeholder="Ex: Consultoria de gestão comercial para PMEs" class="fi"></div>
+      <div><label class="fl">Público-Alvo</label><input id="pSegment" type="text" placeholder="Ex: PMEs do setor de serviços" class="fi"></div>
+      <button id="saveProfileBtn" class="btn-p">✓ Salvar e Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS MODAL -->
+<div id="scriptsModal" class="mb hm">
+  <div class="mb-box mb-lg">
+    <div class="mb-head" style="display:flex;justify-content:space-between;align-items:center;flex-shrink:0">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.05em">📋 Banco de Scripts</div>
+      <button id="closeScriptsBtn" style="color:rgba(255,255,255,.6);font-size:1.6rem;background:none;border:none;cursor:pointer;line-height:1">&times;</button>
+    </div>
+    <div style="padding:0 1.75rem;border-bottom:1px solid var(--border);display:flex;gap:1.25rem;flex-shrink:0" id="scriptTabsNav">
+      <div class="st active" data-t="sc-lig">📞 Ligação</div>
+      <div class="st" data-t="sc-wha">💬 WhatsApp</div>
+      <div class="st" data-t="sc-soc">🌐 Redes Sociais</div>
+      <div class="st" data-t="sc-rec">🏢 Recepção</div>
+    </div>
+    <div class="mb-lg-body">
+      <div id="sc-lig" class="sc-c"><strong style="font-size:.95rem;color:var(--navy);display:block;margin-bottom:.65rem">Script para Ligação (Prospecção)</strong><p style="color:var(--muted);font-size:.78rem;margin-bottom:.85rem"><strong>Objetivo:</strong> Qualificar o lead e agendar reunião.</p><p><strong style="color:var(--sky)">Você:</strong> "Olá [NOME], tudo bem? Meu nome é [SEU NOME], sou especialista na [EMPRESA]."</p><p><strong style="color:var(--sky)">Você:</strong> "Vi que você se interessou pelo nosso [PRODUTO]. Para eu entender — você já teve experiência com soluções para [PROBLEMA]?"</p><p style="color:var(--muted);font-style:italic">(Pausa. Ouça — aqui está o cenário.)</p><p><strong style="color:var(--sky)">Você:</strong> "Entendi. Meu contato é justamente para mostrar como podemos ajudá-lo a [BENEFÍCIO], sem compromisso. Que tal 15 minutos hoje ou amanhã?"</p><p><strong style="color:var(--sky)">Você:</strong> "Ótimo! Combinado para [DIA] às [HORA]. Reservo esse horário exclusivamente para você!"</p></div>
+      <div id="sc-wha" class="sc-c" style="display:none"><strong style="font-size:.95rem;color:var(--navy);display:block;margin-bottom:.65rem">Script para WhatsApp</strong><p style="color:var(--muted);font-size:.78rem;margin-bottom:.85rem"><strong>Objetivo:</strong> Gerar interesse e levar para uma reunião.</p><p><strong style="color:var(--sky)">Você:</strong> "Olá, [NOME], tudo bem? 😊 Meu nome é [SEU NOME], sou especialista na [EMPRESA]."</p><p><strong style="color:var(--sky)">Você:</strong> "Vi que você demonstrou interesse em [ASSUNTO]. Sei o quão desafiador pode ser [PROBLEMA], e meu objetivo é justamente ajudá-lo a alcançar [RESULTADO]."</p><p><strong style="color:var(--sky)">Você:</strong> "Qual o melhor horário para eu te ligar e explicar os benefícios?"</p></div>
+      <div id="sc-soc" class="sc-c" style="display:none"><strong style="font-size:.95rem;color:var(--navy);display:block;margin-bottom:.65rem">Script para Redes Sociais</strong><p style="color:var(--muted);font-size:.78rem;margin-bottom:.85rem"><strong>Objetivo:</strong> Iniciar relacionamento e capturar contato.</p><p><strong style="color:var(--sky)">Você:</strong> "Olá, [NOME]! Seja bem-vindo(a) à nossa página. 👋"</p><p><strong style="color:var(--sky)">Você:</strong> "Aqui você acompanha novidades e dicas sobre [NICHO]. Queremos ajudá-lo a alcançar [RESULTADO] de forma personalizada."</p><p><strong style="color:var(--sky)">Você:</strong> "Gostaria de uma conversa rápida e sem compromisso para conhecer nossas soluções?"</p></div>
+      <div id="sc-rec" class="sc-c" style="display:none"><strong style="font-size:.95rem;color:var(--navy);display:block;margin-bottom:.65rem">Script para Recepção</strong><p style="color:var(--muted);font-size:.78rem;margin-bottom:.85rem"><strong>Objetivo:</strong> Causar ótima impressão e conectar a um consultor.</p><p><strong style="color:var(--sky)">Você:</strong> "Olá, seja bem-vindo(a) à [EMPRESA]! Em que posso ajudar?"</p><p style="color:var(--muted);font-style:italic">(Cliente explica.)</p><p><strong style="color:var(--sky)">Você:</strong> "Para garantir o melhor atendimento, posso registrar seu nome e contato?"</p><p style="color:var(--muted);font-style:italic">(Após coletar...)</p><p><strong style="color:var(--sky)">Você:</strong> "Perfeito! Nosso especialista estará com você em instantes. Fique à vontade!"</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- BADGE -->
+<div id="profile-badge" onclick="document.getElementById('profileModal').classList.remove('hm')">
+  <span>👤</span><span id="badge-name">Meu Perfil</span><span style="opacity:.4;font-size:.62rem">✏️</span>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">Guia de Vendas</span>
+    <div class="nav-links">
+      <a href="#m1" class="nav-pill">🏛️ Fundamentos</a>
+      <a href="#m2" class="nav-pill">🎣 Prospecção</a>
+      <a href="#m3" class="nav-pill">🤝 A Venda</a>
+      <a href="#m4" class="nav-pill">🎯 Fechamento</a>
+      <a href="#m5" class="nav-pill">📈 Planejamento</a>
+      <a href="#m6" class="nav-pill">💖 Pós-Venda</a>
+      <button class="nav-pill sp" id="openScriptsNav">📋 Scripts</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div style="max-width:860px;margin:0 auto;text-align:center;position:relative;z-index:1">
+    <div class="hero-tag">✨ Com Assistente de IA Integrado</div>
+    <h1>GUIA INTERATIVO<br>DE <em>VENDA</em> ESTRATÉGICA</h1>
+    <p class="hero-sub">Do planejamento ao pós-venda — uma jornada completa de alta performance turbinada por IA.</p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:.75rem">
+      <a href="#m1" class="hero-btn">Começar agora →</a>
+      <button class="hero-btn-g" id="openScriptsHero">📋 Ver Scripts</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat-num">6<div class="hero-stat-label">Módulos</div></div>
+      <div class="hero-stat-num">3<div class="hero-stat-label">IAs Ativas</div></div>
+      <div class="hero-stat-num">4<div class="hero-stat-label">Scripts</div></div>
+      <div class="hero-stat-num">∞<div class="hero-stat-label">Possibilidades</div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ── M1 ── -->
+<section id="m1"><div class="sw">
+  <div class="chapter ch1"><div><div class="chapter-tag">Módulo 01</div><div class="chapter-title">🏛️ Fundamentos Estratégicos</div><div class="chapter-sub">A base que diferencia consultores de elite</div></div><div class="chapter-num">01</div></div>
+  <div class="g2" style="margin-bottom:1.1rem">
+    <div class="card card-hov c-accent p-5">
+      <h3 class="font-serif" style="font-size:1.2rem;color:var(--navy);margin-bottom:.65rem">O Mindset do Consultor</h3>
+      <p style="color:var(--muted);font-size:.855rem;margin-bottom:.85rem">A venda moderna é sobre aconselhar, não convencer. Guie o cliente para uma visão de sucesso.</p>
+      <div style="display:flex;flex-direction:column;gap:.45rem">
+        <div class="sr"><span style="color:var(--muted);text-decoration:line-through;min-width:68px;font-size:.82rem">"Vender"</span><span style="color:#94a3b8;font-size:.75rem">→</span><strong style="color:var(--green)">"Ajudar"</strong></div>
+        <div class="sr"><span style="color:var(--muted);text-decoration:line-through;min-width:68px;font-size:.82rem">"Oferecer"</span><span style="color:#94a3b8;font-size:.75rem">→</span><strong style="color:var(--green)">"Apresentar Soluções"</strong></div>
+        <div class="sr"><span style="color:var(--muted);text-decoration:line-through;min-width:68px;font-size:.82rem">"Preço"</span><span style="color:#94a3b8;font-size:.75rem">→</span><strong style="color:var(--green)">"Valor e Investimento"</strong></div>
+      </div>
+    </div>
+    <div class="card card-hov c-gold p-5">
+      <h3 class="font-serif" style="font-size:1.2rem;color:var(--navy);margin-bottom:.65rem">Inteligência Emocional</h3>
+      <p style="color:var(--muted);font-size:.855rem;margin-bottom:.85rem">Vendas são transferência de sentimento. Energia e empatia valem mais que argumentos técnicos.</p>
+      <div class="g3">
+        <div style="text-align:center;padding:.75rem .4rem;background:#eff6ff;border-radius:.5rem;border:1px solid #bfdbfe"><div style="font-size:1.3rem;margin-bottom:.25rem">🧠</div><div style="font-weight:700;color:#1e40af;font-size:.75rem">Autoconsciência</div></div>
+        <div style="text-align:center;padding:.75rem .4rem;background:#f0fdf4;border-radius:.5rem;border:1px solid #bbf7d0"><div style="font-size:1.3rem;margin-bottom:.25rem">❤️</div><div style="font-weight:700;color:#166534;font-size:.75rem">Empatia</div></div>
+        <div style="text-align:center;padding:.75rem .4rem;background:#fffbeb;border-radius:.5rem;border:1px solid #fde68a"><div style="font-size:1.3rem;margin-bottom:.25rem">🧘</div><div style="font-weight:700;color:#92400e;font-size:.75rem">Autocontrole</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card card-hov p-5">
+      <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);margin-bottom:.75rem">Análise SWOT</h3>
+      <div class="g2" style="gap:.5rem">
+        <div style="padding:.65rem;background:#f0fdf4;border-radius:.45rem;border:1px solid #bbf7d0"><div style="font-weight:700;color:#166534;font-size:.75rem;margin-bottom:.2rem">💪 Forças</div><p style="font-size:.72rem;color:#16a34a">Diferencial · Recursos exclusivos</p></div>
+        <div style="padding:.65rem;background:#fef2f2;border-radius:.45rem;border:1px solid #fecaca"><div style="font-weight:700;color:#991b1b;font-size:.75rem;margin-bottom:.2rem">⚠️ Fraquezas</div><p style="font-size:.72rem;color:#dc2626">Pontos a melhorar</p></div>
+        <div style="padding:.65rem;background:#eff6ff;border-radius:.45rem;border:1px solid #bfdbfe"><div style="font-weight:700;color:#1e40af;font-size:.75rem;margin-bottom:.2rem">🚀 Oportunidades</div><p style="font-size:.72rem;color:#2563eb">Tendências · Nichos</p></div>
+        <div style="padding:.65rem;background:#fffbeb;border-radius:.45rem;border:1px solid #fde68a"><div style="font-weight:700;color:#92400e;font-size:.75rem;margin-bottom:.2rem">⚡ Ameaças</div><p style="font-size:.72rem;color:#d97706">Concorrência · Economia</p></div>
+      </div>
+    </div>
+    <div class="card card-hov p-5">
+      <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);margin-bottom:.75rem">Definindo o ICP</h3>
+      <p style="color:var(--muted);font-size:.835rem;margin-bottom:.75rem">Pare de atirar para todos. Foco no cliente ideal é mais rápido e lucrativo.</p>
+      <div style="display:flex;flex-direction:column;gap:.4rem">
+        <div class="hl"><strong style="font-size:.83rem">Firmografia:</strong> <span style="font-size:.78rem;color:var(--muted)">Setor, tamanho, decisor</span></div>
+        <div class="hl"><strong style="font-size:.83rem">"Dores":</strong> <span style="font-size:.78rem;color:var(--muted)">Que problemas você resolve?</span></div>
+        <div class="hl"><strong style="font-size:.83rem">Objetivos:</strong> <span style="font-size:.78rem;color:var(--muted)">O que eles querem alcançar?</span></div>
+        <div class="hl"><strong style="font-size:.83rem">Canais:</strong> <span style="font-size:.78rem;color:var(--muted)">Onde buscam informação?</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ── M2 ── -->
+<section id="m2"><div class="sw">
+  <div class="chapter ch2"><div><div class="chapter-tag">Módulo 02</div><div class="chapter-title">🎣 O Motor da Prospecção</div><div class="chapter-sub">Encontre, conecte e qualifique os melhores leads</div></div><div class="chapter-num">02</div></div>
+  <div class="g2" style="margin-bottom:1.1rem">
+    <div class="card card-hov p-5">
+      <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);margin-bottom:.65rem">Canais de Aquisição</h3>
+      <div style="display:flex;flex-direction:column;gap:.65rem">
+        <div style="padding:.85rem;border-radius:.55rem;background:#f0fdf4;border:1px solid #bbf7d0"><div style="font-weight:700;color:#166534;margin-bottom:.25rem;font-size:.875rem">📥 Inbound (Atração)</div><p style="font-size:.78rem;color:#16a34a">O cliente vem até você por conteúdo de valor. Leads mais qualificados a longo prazo.</p></div>
+        <div style="padding:.85rem;border-radius:.55rem;background:#eff6ff;border:1px solid #bfdbfe"><div style="font-weight:700;color:#1e40af;margin-bottom:.25rem;font-size:.875rem">📤 Outbound (Ação Direta)</div><p style="font-size:.78rem;color:#2563eb">Você vai até o cliente de forma estratégica. Resultados mais rápidos e segmentação precisa.</p></div>
+      </div>
+    </div>
+    <div class="card p-4"><div style="font-size:.78rem;font-weight:600;color:var(--navy);text-align:center;margin-bottom:.6rem">Efetividade dos Canais</div><div class="cw2"><canvas id="prospectingChart"></canvas></div></div>
+  </div>
+  <div class="ai-box">
+    <div class="ai-tag">✨ IA · Módulo 2</div>
+    <h3 class="font-serif" style="font-size:1.15rem;color:var(--navy);margin-bottom:.3rem">Gerador de Cold Mail Personalizado</h3>
+    <p style="color:var(--muted);font-size:.835rem;margin-bottom:.85rem">A IA usa seu perfil para criar um e-mail de prospecção focado em conversão.</p>
+    <textarea id="productDescription" class="fi" rows="2" style="resize:vertical" placeholder="Instruções adicionais (opcional). Ex: foco em empresas do setor de saúde."></textarea>
+    <button id="generateEmailBtn" class="btn-p" style="margin-top:.65rem">✉️ Gerar Cold Mail</button>
+    <div id="emailLoader" style="display:none;justify-content:center;align-items:center;gap:.65rem;margin-top:1rem"><div class="ldr"></div><span style="font-size:.8rem;color:var(--muted)">Gerando e-mail...</span></div>
+    <div id="emailResultWrap" style="display:none;margin-top:.85rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem"><span style="font-size:.63rem;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase">Resultado</span><button class="btn-cp" onclick="copyResult('emailResult')">📋 Copiar</button></div>
+      <div id="emailResult" class="ai-result"></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ── M3 ── -->
+<section id="m3"><div class="sw">
+  <div class="chapter ch3"><div><div class="chapter-tag">Módulo 03</div><div class="chapter-title">🤝 A Anatomia da Venda</div><div class="chapter-sub">Rapport, diagnóstico e apresentação irresistível</div></div><div class="chapter-num">03</div></div>
+  <div class="card card-hov p-5" style="margin-bottom:1.1rem">
+    <div class="g2" style="gap:1.75rem">
+      <div>
+        <h3 class="font-serif" style="font-size:1.15rem;color:var(--navy);margin-bottom:.65rem">A Arte do Rapport</h3>
+        <p style="color:var(--muted);font-size:.845rem;margin-bottom:.85rem">Rapport é a ponte de confiança. Pessoas compram de quem confiam. Invista os primeiros minutos em conexão genuína.</p>
+        <div style="display:flex;flex-direction:column;gap:.4rem">
+          <div class="hl"><strong style="font-size:.83rem">🔍 Pesquisa Prévia</strong><p style="font-size:.75rem;color:var(--muted);margin-top:.12rem">Encontre pontos em comum antes de ligar.</p></div>
+          <div class="hl"><strong style="font-size:.83rem">👂 Escuta Ativa</strong><p style="font-size:.75rem;color:var(--muted);margin-top:.12rem">Ouça 80% e fale 20%. Interesse genuíno.</p></div>
+          <div class="hl"><strong style="font-size:.83rem">🪞 Espelhamento</strong><p style="font-size:.75rem;color:var(--muted);margin-top:.12rem">Adapte tom e ritmo ao do cliente.</p></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-serif" style="font-size:1.15rem;color:var(--navy);margin-bottom:.65rem;text-align:center">SPIN Selling</h3>
+        <p style="color:var(--muted);font-size:.8rem;text-align:center;margin-bottom:.85rem">Seja o médico que entende os sintomas antes de receitar. Clique para explorar.</p>
+        <div style="display:flex;flex-direction:column;gap:.35rem" id="spinAccordion">
+          <div><button class="sb"><span style="font-weight:700;color:var(--navy);font-size:.875rem">S · SITUAÇÃO</span><span class="sa" style="color:var(--accent);transition:transform .3s">▼</span></button><div class="sc hidden"><p><strong>Objetivo:</strong> Entender o contexto atual.</p><p style="margin-top:.25rem"><em>Ex: "Como vocês gerenciam o processo X hoje?"</em></p></div></div>
+          <div><button class="sb"><span style="font-weight:700;color:var(--navy);font-size:.875rem">P · PROBLEMA</span><span class="sa" style="color:var(--accent);transition:transform .3s">▼</span></button><div class="sc hidden"><p><strong>Objetivo:</strong> Identificar as dores reais.</p><p style="margin-top:.25rem"><em>Ex: "Qual o maior desafio neste processo?"</em></p></div></div>
+          <div><button class="sb"><span style="font-weight:700;color:var(--navy);font-size:.875rem">I · IMPLICAÇÃO</span><span class="sa" style="color:var(--accent);transition:transform .3s">▼</span></button><div class="sc hidden"><p><strong>Objetivo:</strong> Mostrar consequências negativas.</p><p style="margin-top:.25rem"><em>Ex: "Qual o impacto disso nos seus custos?"</em></p></div></div>
+          <div><button class="sb"><span style="font-weight:700;color:var(--navy);font-size:.875rem">N · NECESSIDADE</span><span class="sa" style="color:var(--accent);transition:transform .3s">▼</span></button><div class="sc hidden"><p><strong>Objetivo:</strong> Fazer o cliente verbalizar o valor.</p><p style="margin-top:.25rem"><em>Ex: "Automatizar X ajudaria você a focar no estratégico?"</em></p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ai-box">
+    <div class="ai-tag">✨ IA · Módulo 3</div>
+    <h3 class="font-serif" style="font-size:1.15rem;color:var(--navy);margin-bottom:.3rem">Assistente de Perguntas SPIN</h3>
+    <p style="color:var(--muted);font-size:.835rem;margin-bottom:.85rem">Descreva o cliente que você vai visitar. A IA gera perguntas SPIN personalizadas.</p>
+    <textarea id="spinContext" class="fi" rows="2" style="resize:vertical" placeholder="Ex: Diretor comercial de indústria de médio porte com dificuldade para atingir metas de vendas."></textarea>
+    <button id="generateSpinBtn" class="btn-p" style="margin-top:.65rem">🔍 Gerar Perguntas SPIN</button>
+    <div id="spinLoader" style="display:none;justify-content:center;align-items:center;gap:.65rem;margin-top:1rem"><div class="ldr"></div><span style="font-size:.8rem;color:var(--muted)">Elaborando perguntas...</span></div>
+    <div id="spinResultWrap" style="display:none;margin-top:.85rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem"><span style="font-size:.63rem;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase">Resultado</span><button class="btn-cp" onclick="copyResult('spinResult')">📋 Copiar</button></div>
+      <div id="spinResult" class="ai-result"></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ── M4 ── -->
+<section id="m4"><div class="sw">
+  <div class="chapter ch4"><div><div class="chapter-tag">Módulo 04</div><div class="chapter-title">🎯 Negociação e Fechamento</div><div class="chapter-sub">Contorne objeções e conduza ao "sim" de forma ética</div></div><div class="chapter-num">04</div></div>
+  <div class="card card-hov p-5" style="margin-bottom:1.1rem">
+    <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);text-align:center;margin-bottom:.9rem">Objeções Comuns — Clique para ver a resposta</h3>
+    <div class="g4" style="margin-bottom:.75rem">
+      <button class="ob" data-t="resp1">💰 "Está caro."</button>
+      <button class="ob" data-t="resp2">🤔 "Preciso pensar."</button>
+      <button class="ob" data-t="resp3">🔄 "Uso concorrente."</button>
+      <button class="ob" data-t="resp4">⏰ "Sem tempo."</button>
+    </div>
+    <div id="objectionResponses">
+      <div id="resp1" class="or"><strong style="color:var(--navy)">💰 "Está caro"</strong><p style="font-size:.75rem;color:var(--muted);margin:.25rem 0"><em>Significado real: "Não entendi o valor."</em></p><p style="font-size:.86rem">"Comparado a quê, exatamente? Deixe-me detalhar como o retorno se paga em menos de 6 meses..." Mude o foco do preço para o <strong>VALOR e ROI</strong>.</p></div>
+      <div id="resp2" class="or"><strong style="color:var(--navy)">🤔 "Preciso pensar"</strong><p style="font-size:.75rem;color:var(--muted);margin:.25rem 0"><em>Significado real: "Não estou convencido."</em></p><p style="font-size:.86rem">"Claro, é uma decisão importante. Que tal agendarmos uma conversa na quinta?" Valide a objeção, mas <strong>garanta o próximo passo</strong>.</p></div>
+      <div id="resp3" class="or"><strong style="color:var(--navy)">🔄 "Já uso concorrente"</strong><p style="font-size:.75rem;color:var(--muted);margin:.25rem 0"><em>Significado real: "Mudar dá trabalho."</em></p><p style="font-size:.86rem">"Se houvesse uma única coisa que você pudesse melhorar na solução deles, o que seria?" <strong>Encontre a brecha.</strong></p></div>
+      <div id="resp4" class="or"><strong style="color:var(--navy)">⏰ "Não tenho tempo"</strong><p style="font-size:.75rem;color:var(--muted);margin:.25rem 0"><em>Significado real: "Não é prioridade."</em></p><p style="font-size:.86rem">"Meu contato é justamente para <strong>economizar seu tempo no futuro</strong>. Me dá 30 segundos para explicar como?"</p></div>
+    </div>
+  </div>
+  <div class="ai-box">
+    <div class="ai-tag">✨ IA · Módulo 4</div>
+    <h3 class="font-serif" style="font-size:1.15rem;color:var(--navy);margin-bottom:.3rem">Assistente para Contornar Objeções</h3>
+    <p style="color:var(--muted);font-size:.835rem;margin-bottom:.85rem">Digite exatamente o que seu cliente disse. A IA cria uma resposta consultiva e empática.</p>
+    <textarea id="objectionInput" class="fi" rows="2" style="resize:vertical" placeholder="Ex: 'Achei interessante, mas o valor está acima do que esperava. Tenho proposta mais barata do concorrente.'"></textarea>
+    <button id="generateObjectionBtn" class="btn-p" style="margin-top:.65rem">💡 Sugerir Resposta Estratégica</button>
+    <div id="objectionLoader" style="display:none;justify-content:center;align-items:center;gap:.65rem;margin-top:1rem"><div class="ldr"></div><span style="font-size:.8rem;color:var(--muted)">Formulando resposta...</span></div>
+    <div id="objectionResultWrap" style="display:none;margin-top:.85rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem"><span style="font-size:.63rem;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase">Resultado</span><button class="btn-cp" onclick="copyResult('objectionResult')">📋 Copiar</button></div>
+      <div id="objectionResult" class="ai-result"></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ── M5 ── -->
+<section id="m5"><div class="sw">
+  <div class="chapter ch5"><div><div class="chapter-tag">Módulo 05</div><div class="chapter-title">📈 Planejamento Comercial</div><div class="chapter-sub">Metas, métricas e calculadora de funil completa</div></div><div class="chapter-num">05</div></div>
+
+  <div class="g2" style="margin-bottom:1.1rem">
+    <div class="card card-hov p-5">
+      <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);margin-bottom:.65rem">Planejamento Estratégico</h3>
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        <div style="padding:.75rem .9rem;background:#f8fafc;border-radius:.5rem;border:1px solid var(--border)"><div style="font-weight:700;color:var(--navy);font-size:.82rem;margin-bottom:.15rem">🔄 Planejamento Reverso</div><p style="font-size:.75rem;color:var(--muted)">Comece pela meta e calcule quantas vendas, propostas, reuniões e contatos são necessários.</p></div>
+        <div style="padding:.75rem .9rem;background:#f8fafc;border-radius:.5rem;border:1px solid var(--border)"><div style="font-weight:700;color:var(--navy);font-size:.82rem;margin-bottom:.15rem">🗓️ Planejamento Externo</div><p style="font-size:.75rem;color:var(--muted)">Mapeie parceiros e eventos. Defina abordagem e proposta de valor para cada ação.</p></div>
+        <div style="padding:.75rem .9rem;background:#f8fafc;border-radius:.5rem;border:1px solid var(--border)"><div style="font-weight:700;color:var(--navy);font-size:.82rem;margin-bottom:.15rem">📌 Matriz de Prioridades</div><p style="font-size:.75rem;color:var(--muted)">Use urgência e importância para focar no que realmente gera resultado.</p></div>
+      </div>
+    </div>
+    <div class="card p-4"><div style="font-size:.78rem;font-weight:600;color:var(--navy);text-align:center;margin-bottom:.6rem">Funil de Vendas (Exemplo)</div><div class="cw2"><canvas id="salesFunnelChart"></canvas></div></div>
+  </div>
+
+  <!-- ═══ CALCULADORA ═══ -->
+  <div class="cw">
+    <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1.1rem">
+      <span style="font-size:1.35rem">🧮</span>
+      <div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:#fff;letter-spacing:.04em;line-height:1">Calculadora de Funil Comercial</div>
+        <div style="font-size:.72rem;color:rgba(255,255,255,.45);margin-top:.1rem">Informe seus dados de aproveitamento e veja o volume necessário em cada etapa</div>
+      </div>
+    </div>
+
+    <!-- Row 1: meta, ticket, leads totais, dias úteis, vendedores -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem;margin-bottom:.75rem">
+      <div><label class="fl">Meta de Faturamento (R$)</label><input id="calcMeta" type="number" value="50000" min="0" class="fi" oninput="calcFunnel()"></div>
+      <div><label class="fl">Ticket Médio (R$)</label><input id="calcTicket" type="number" value="5000" min="1" class="fi" oninput="calcFunnel()"></div>
+      <div><label class="fl">Total de Leads (empresa/mês)</label><input id="calcLeadsBase" type="number" value="500" min="1" class="fi" oninput="calcFunnel()"><span class="fh">Volume total gerado pela empresa</span></div>
+      <div><label class="fl">Dias Úteis no Mês</label><input id="calcDias" type="number" value="20" min="1" max="31" class="fi" oninput="calcFunnel()"><span class="fh">Ajuste conforme o mês</span></div>
+      <div><label class="fl">Nº de Vendedores</label><input id="calcVendedores" type="number" value="1" min="1" class="fi" oninput="calcFunnel()"><span class="fh">Tamanho da equipe</span></div>
+    </div>
+    <!-- Row 2: 3 taxas -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem">
+      <div><label class="fl">Taxa de Qualificação (%)</label><input id="calcQual" type="number" value="20" min="1" max="100" class="fi" oninput="calcFunnel()"><span class="fh">Lead → Reunião agendada</span></div>
+      <div><label class="fl">Taxa de Proposta (%)</label><input id="calcProp" type="number" value="60" min="1" max="100" class="fi" oninput="calcFunnel()"><span class="fh">Reunião → Proposta enviada</span></div>
+      <div><label class="fl">Taxa de Fechamento (%)</label><input id="calcClose" type="number" value="25" min="1" max="100" class="fi" oninput="calcFunnel()"><span class="fh">Proposta → Venda fechada</span></div>
+    </div>
+
+    <!-- Funnel steps — totais da empresa -->
+    <div style="font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);text-align:center;margin-bottom:.35rem" id="teamLabel">EMPRESA</div>
+    <div style="display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:.2rem">
+      <div class="fs fh1"><div class="fs-lbl">Leads Totais</div><div class="fs-num" id="resLeadsTeam">—</div><div class="fs-sub">empresa/mês</div></div>
+      <div class="fa">›</div>
+      <div class="fs fh1"><div class="fs-lbl">Contatos/Dia</div><div class="fs-num" id="resContatosTeam" style="color:var(--amber)">—</div><div class="fs-sub" id="resContatosSub">equipe</div></div>
+      <div class="fa">›</div>
+      <div class="fs"><div class="fs-lbl">Reuniões</div><div class="fs-num" id="resReunoesTeam">—</div><div class="fs-sub" id="resReunioesPct">—% dos leads</div></div>
+      <div class="fa">›</div>
+      <div class="fs"><div class="fs-lbl">Propostas</div><div class="fs-num" id="resPropostasTeam">—</div><div class="fs-sub" id="resPropostasPct">—% das reuniões</div></div>
+      <div class="fa">›</div>
+      <div class="fs fw"><div class="fs-lbl">Vendas</div><div class="fs-num" id="resVendasTeam">—</div><div class="fs-sub" id="resVendasPct">—% das propostas</div></div>
+    </div>
+
+    <p class="cs" id="calcSentence">Preencha os campos acima para ver sua projeção de funil.</p>
+    <div id="calcGap" style="display:none;margin-top:.65rem;padding:.65rem .9rem;background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.28);border-radius:.5rem;font-size:.77rem;color:rgba(255,255,255,.72);text-align:center"></div>
+  </div>
+
+  <!-- Métricas -->
+  <div class="card p-5" style="margin-top:1.1rem">
+    <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);text-align:center;margin-bottom:.85rem">Métricas Essenciais de Performance</h3>
+    <div class="g4">
+      <div class="mc" style="background:#eff6ff"><div style="font-size:1.25rem;margin-bottom:.3rem">🔀</div><div style="font-weight:700;color:var(--navy);font-size:.82rem">Conversão</div><p style="font-size:.72rem;color:var(--muted);margin-top:.25rem">% de leads em cada etapa</p></div>
+      <div class="mc" style="background:#f0fdf4"><div style="font-size:1.25rem;margin-bottom:.3rem">⏱️</div><div style="font-weight:700;color:var(--navy);font-size:.82rem">Ciclo de Venda</div><p style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Tempo do contato ao fechamento</p></div>
+      <div class="mc" style="background:#fffbeb"><div style="font-size:1.25rem;margin-bottom:.3rem">🎫</div><div style="font-weight:700;color:var(--navy);font-size:.82rem">Ticket Médio</div><p style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Valor médio de cada venda</p></div>
+      <div class="mc" style="background:#fdf4ff"><div style="font-size:1.25rem;margin-bottom:.3rem">📊</div><div style="font-weight:700;color:var(--navy);font-size:.82rem">LTV / CAC</div><p style="font-size:.72rem;color:var(--muted);margin-top:.25rem">Valor gerado vs custo de aquisição</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ── M6 ── -->
+<section id="m6"><div class="sw">
+  <div class="chapter ch6"><div><div class="chapter-tag">Módulo 06</div><div class="chapter-title">💖 Pós-Venda e Fidelização</div><div class="chapter-sub">Transforme compradores em fãs e promotores</div></div><div class="chapter-num">06</div></div>
+  <div class="g2" style="margin-bottom:1.1rem">
+    <div class="card card-hov c-green p-5">
+      <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);margin-bottom:.65rem">Medindo Lealdade com NPS</h3>
+      <p style="color:var(--muted);font-size:.835rem;margin-bottom:.75rem"><em>"De 0 a 10, o quão provável você nos recomendaria?"</em></p>
+      <div style="display:flex;flex-direction:column;gap:.4rem;margin-bottom:.85rem">
+        <div class="hl-g"><strong style="color:var(--green)">Promotores (9-10)</strong> <span style="font-size:.77rem;color:var(--muted)">— Leais e entusiastas.</span></div>
+        <div class="hl-a"><strong style="color:#d97706">Neutros (7-8)</strong> <span style="font-size:.77rem;color:var(--muted)">— Satisfeitos, mas vulneráveis.</span></div>
+        <div class="hl-r"><strong style="color:var(--rose)">Detratores (0-6)</strong> <span style="font-size:.77rem;color:var(--muted)">— Agem contra sua marca.</span></div>
+      </div>
+      <div class="cw2" style="height:185px"><canvas id="npsChart"></canvas></div>
+    </div>
+    <div class="card card-hov p-5">
+      <h3 class="font-serif" style="font-size:1.1rem;color:var(--navy);margin-bottom:.65rem">Transformando Clientes em Fãs</h3>
+      <p style="color:var(--muted);font-size:.835rem;margin-bottom:.75rem">Um fã volta a comprar e traz novos clientes por indicação — seu melhor canal de aquisição.</p>
+      <div style="display:flex;flex-direction:column;gap:.45rem">
+        <div style="display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .85rem;background:#f8fafc;border-radius:.45rem;border:1px solid var(--border)"><span style="min-width:1.6rem;height:1.6rem;background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;flex-shrink:0">1</span><div><strong style="font-size:.83rem">Onboarding Perfeito</strong><p style="font-size:.73rem;color:var(--muted)">Garanta que a primeira experiência seja incrível.</p></div></div>
+        <div style="display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .85rem;background:#f8fafc;border-radius:.45rem;border:1px solid var(--border)"><span style="min-width:1.6rem;height:1.6rem;background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;flex-shrink:0">2</span><div><strong style="font-size:.83rem">Follow-up Proativo</strong><p style="font-size:.73rem;color:var(--muted)">Entre em contato antes que os problemas apareçam.</p></div></div>
+        <div style="display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .85rem;background:#f8fafc;border-radius:.45rem;border:1px solid var(--border)"><span style="min-width:1.6rem;height:1.6rem;background:var(--navy);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;flex-shrink:0">3</span><div><strong style="font-size:.83rem">Peça Depoimentos</strong><p style="font-size:.73rem;color:var(--muted)">Promotores adoram compartilhar histórias de sucesso.</p></div></div>
+        <div style="display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .85rem;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border-radius:.45rem;border:1px solid #bae6fd"><span style="min-width:1.6rem;height:1.6rem;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;flex-shrink:0">4</span><div><strong style="font-size:.83rem">Peça Indicações</strong><p style="font-size:.73rem;color:var(--muted)">"Quem você conhece que também se beneficiaria?"</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center"><button id="openScriptsBtn" class="hero-btn">📋 Consultar Banco de Scripts de Vendas</button></div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- FEEDBACK -->
+<section style="padding:2rem 0 3rem"><div class="sw"><div style="max-width:520px;margin:0 auto">
+  <div class="card p-6">
+    <div id="feedbackForm">
+      <h2 class="font-serif" style="font-size:1.5rem;color:var(--navy);text-align:center;margin-bottom:.3rem">Sua Opinião Importa!</h2>
+      <p style="color:var(--muted);font-size:.83rem;text-align:center;margin-bottom:1.25rem">Deixe sua avaliação e ajude a melhorar este guia.</p>
+      <div style="text-align:center;margin-bottom:1.1rem">
+        <div style="font-size:.83rem;font-weight:600;margin-bottom:.5rem">Qual sua nota?</div>
+        <div id="starRating" style="display:flex;justify-content:center;gap:.3rem">
+          <span class="star" data-v="1">☆</span><span class="star" data-v="2">☆</span><span class="star" data-v="3">☆</span><span class="star" data-v="4">☆</span><span class="star" data-v="5">☆</span>
+        </div>
+      </div>
+      <textarea id="suggestions" rows="3" class="fi" style="margin-bottom:.85rem" placeholder="Sugestões ou comentários..."></textarea>
+      <button id="submitFeedbackBtn" class="btn-p">✉️ Enviar Feedback</button>
+    </div>
+    <div id="feedbackThanks" style="display:none;text-align:center;padding:1.75rem 0">
+      <div style="font-size:2.25rem;margin-bottom:.5rem">🎉</div>
+      <h2 class="font-serif" style="font-size:1.4rem;color:var(--green);margin-bottom:.35rem">Obrigado!</h2>
+      <p style="color:var(--muted);font-size:.875rem">Feedback recebido com sucesso.</p>
+    </div>
+  </div>
+</div></div></section>
+
+</main>
+
+<footer style="background:var(--navy);padding:2rem 1.5rem;text-align:center">
+  <p style="font-family:'DM Serif Display',serif;font-size:1.2rem;color:rgba(255,255,255,.75);font-style:italic;max-width:480px;margin:0 auto .4rem">"Ninguém é tão bom quanto todos nós juntos."</p>
+  <p style="color:rgba(255,255,255,.3);font-size:.78rem">— Ray Kroc</p>
+</footer>
+
+<script>
+// ── PROFILE ──
+let P={name:'',company:'',product:'',segment:''};
+function loadProfile(){
+  try{const s=localStorage.getItem('sgP');if(s){P=JSON.parse(s);applyP();}else{document.getElementById('profileModal').classList.remove('hm');}}
+  catch(e){document.getElementById('profileModal').classList.remove('hm');}
+}
+function applyP(){
+  document.getElementById('badge-name').textContent=P.name||'Meu Perfil';
+  if(P.name) document.getElementById('pName').value=P.name;
+  if(P.company) document.getElementById('pCompany').value=P.company;
+  if(P.product) document.getElementById('pProduct').value=P.product;
+  if(P.segment) document.getElementById('pSegment').value=P.segment;
+}
+document.getElementById('saveProfileBtn').addEventListener('click',()=>{
+  P={name:document.getElementById('pName').value.trim(),company:document.getElementById('pCompany').value.trim(),product:document.getElementById('pProduct').value.trim(),segment:document.getElementById('pSegment').value.trim()};
+  try{localStorage.setItem('sgP',JSON.stringify(P));}catch(e){}
+  document.getElementById('badge-name').textContent=P.name||'Meu Perfil';
+  document.getElementById('profileModal').classList.add('hm');
+});
+document.getElementById('profileModal').addEventListener('click',e=>{if(e.target===document.getElementById('profileModal')&&P.name)document.getElementById('profileModal').classList.add('hm');});
+
+// ── CLAUDE API ──
+function ctx(){const p=[];if(P.name)p.push(`Consultor: ${P.name}`);if(P.company)p.push(`Empresa: ${P.company}`);if(P.product)p.push(`Produto/Serviço: ${P.product}`);if(P.segment)p.push(`Público-alvo: ${P.segment}`);return p.length?`\n\nContexto do Consultor:\n${p.join('\n')}`:''}
+async function claude(sys,usr){
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:sys,messages:[{role:"user",content:usr}]})});
+  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.error?.message||`Erro ${r.status}`);}
+  const d=await r.json();return d.content?.map(b=>b.type==='text'?b.text:'').join('')||'';
+}
+function md(t){
+  let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>')
+    .replace(/^---+$/gm,'<hr>').replace(/^> (.+)$/gm,'<blockquote>$1</blockquote>')
+    .replace(/^\d+\. (.+)$/gm,(_,p)=>`<li>${p}</li>`).replace(/^[*\-] (.+)$/gm,(_,p)=>`<li>${p}</li>`);
+  h=h.replace(/(<li>[\s\S]*?<\/li>\n?)+/g,m=>`<ul>${m}</ul>`);
+  h=h.split(/\n\n+/).map(p=>{if(/^<(h[123]|ul|ol|hr|blockquote)/.test(p.trim()))return p;if(p.trim())return`<p>${p.replace(/\n/g,'<br>')}</p>`;return'';}).join('');
+  return h;
+}
+function ldr(id,show){document.getElementById(id).style.display=show?'flex':'none';}
+function res(wid,rid,text){document.getElementById(rid).innerHTML=md(text);document.getElementById(wid).style.display='block';}
+function copyResult(id){
+  navigator.clipboard.writeText(document.getElementById(id).innerText).then(()=>{
+    document.querySelectorAll('.btn-cp').forEach(b=>{if(b.getAttribute('onclick')?.includes(id)){b.textContent='✓ Copiado!';setTimeout(()=>b.textContent='📋 Copiar',2000);}});
+  });
+}
+
+// ── AI HANDLERS ──
+document.getElementById('generateEmailBtn').addEventListener('click',async()=>{
+  const d=document.getElementById('productDescription').value.trim();
+  ldr('emailLoader',true);document.getElementById('emailResultWrap').style.display='none';
+  try{const r=await claude(`Especialista em vendas B2B e copywriting consultivo. Escreva um cold mail curto e eficaz: assunto irresistível, abertura que mostra pesquisa, identificação da dor, proposta de valor (não do produto), prova social breve, CTA claro para 15 min. Tom profissional e humano. Use **negrito** nas partes-chave. Seja específico, nunca genérico.`,`Escreva um cold mail.${ctx()}${d?`\n\nInstruções adicionais: ${d}`:''}`);res('emailResultWrap','emailResult',r);}
+  catch(e){res('emailResultWrap','emailResult',`⚠️ **Erro:** ${e.message}`);}
+  finally{ldr('emailLoader',false);}
+});
+document.getElementById('generateSpinBtn').addEventListener('click',async()=>{
+  const c=document.getElementById('spinContext').value.trim();if(!c){alert('Descreva o contexto.');return;}
+  ldr('spinLoader',true);document.getElementById('spinResultWrap').style.display='none';
+  try{const r=await claude(`Coach especialista em SPIN Selling (Neil Rackham). Gere perguntas abertas e estratégicas para S, P, I e N. Naturais para conversa consultiva. Formate com **S - Situação**, **P - Problema**, **I - Implicação**, **N - Necessidade** com 2-3 perguntas cada.`,`Cenário: ${c}${ctx()}`);res('spinResultWrap','spinResult',r);}
+  catch(e){res('spinResultWrap','spinResult',`⚠️ **Erro:** ${e.message}`);}
+  finally{ldr('spinLoader',false);}
+});
+document.getElementById('generateObjectionBtn').addEventListener('click',async()=>{
+  const o=document.getElementById('objectionInput').value.trim();if(!o){alert('Insira a objeção.');return;}
+  ldr('objectionLoader',true);document.getElementById('objectionResultWrap').style.display='none';
+  try{const r=await claude(`Coach de vendas consultivas sênior. Analise a objeção e forneça: 1) Significado real 2) Resposta empática e consultiva 3) Pergunta de avanço 4) O que NÃO fazer. Foco em valor, nunca em desconto. Seções em **negrito**.`,`Objeção: "${o}"${ctx()}`);res('objectionResultWrap','objectionResult',r);}
+  catch(e){res('objectionResultWrap','objectionResult',`⚠️ **Erro:** ${e.message}`);}
+  finally{ldr('objectionLoader',false);}
+});
+
+// ── CALCULADORA DE FUNIL (3 TAXAS INDEPENDENTES) ──
+function calcFunnel(){
+  const meta       = parseFloat(document.getElementById('calcMeta').value)       || 0;
+  const ticket     = parseFloat(document.getElementById('calcTicket').value)      || 1;
+  const leadsTotal = parseFloat(document.getElementById('calcLeadsBase').value)   || 0;
+  const dias       = parseFloat(document.getElementById('calcDias').value)        || 20;
+  const vendedores = parseInt(document.getElementById('calcVendedores').value)    || 1;
+  const qualPct    = parseFloat(document.getElementById('calcQual').value)        || 0;
+  const propPct    = parseFloat(document.getElementById('calcProp').value)        || 0;
+  const closePct   = parseFloat(document.getElementById('calcClose').value)       || 0;
+
+  // ── Forward pass: calcular SEMPRE sobre o total (evita erro de truncamento por vendedor)
+  const reunioes  = Math.floor(leadsTotal * (qualPct  / 100));
+  const propostas = Math.floor(reunioes   * (propPct  / 100));
+  const vendas    = Math.floor(propostas  * (closePct / 100));
+  const contatosDia = dias > 0 ? Math.ceil(leadsTotal / dias) : 0;
+
+  // ── Reverse pass: quantos leads totais são necessários para bater a meta
+  const vendasNec     = meta > 0 && ticket > 0 ? Math.ceil(meta / ticket) : 0;
+  const propostasNec  = closePct > 0 ? Math.ceil(vendasNec   / (closePct / 100)) : 0;
+  const reunioesNec   = propPct  > 0 ? Math.ceil(propostasNec / (propPct  / 100)) : 0;
+  const leadsNecTotal = qualPct  > 0 ? Math.ceil(reunioesNec  / (qualPct  / 100)) : 0;
+  // Desdobramento por vendedor (apenas informativo no gap)
+  const leadsNecPorVend  = vendedores > 0 ? Math.ceil(leadsNecTotal / vendedores) : 0;
+  const contatosNecDia   = dias > 0 ? Math.ceil(leadsNecTotal / dias) : 0;
+
+  // ── Label dinâmico
+  document.getElementById('teamLabel').textContent =
+    vendedores > 1 ? `EMPRESA (${vendedores} vendedores)` : 'EMPRESA';
+
+  // ── Atualiza display
+  document.getElementById('resLeadsTeam').textContent     = leadsTotal ? leadsTotal  : '—';
+  document.getElementById('resContatosTeam').textContent  = leadsTotal ? contatosDia : '—';
+  document.getElementById('resReunoesTeam').textContent   = leadsTotal ? reunioes    : '—';
+  document.getElementById('resPropostasTeam').textContent = leadsTotal ? propostas   : '—';
+  document.getElementById('resVendasTeam').textContent    = leadsTotal ? vendas      : '—';
+
+  // Sublabels contatos/dia
+  const contatosSub = vendedores > 1
+    ? `${dias} dias · ${Math.ceil(leadsTotal / vendedores / dias)}/vend/dia`
+    : `${dias} dias úteis`;
+  document.getElementById('resContatosSub').textContent  = contatosSub;
+  document.getElementById('resReunioesPct').textContent  = `${qualPct}% dos leads`;
+  document.getElementById('resPropostasPct').textContent = `${propPct}% das reuniões`;
+  document.getElementById('resVendasPct').textContent    = `${closePct}% das propostas`;
+
+  // ── Frase de projeção
+  const fmt = v => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v);
+  const proj = fmt(vendas * ticket);
+  const vendStr = vendedores > 1 ? ` — ${vendedores} vendedores, ${Math.ceil(leadsTotal/vendedores)} leads/cada` : '';
+  document.getElementById('calcSentence').textContent = leadsTotal
+    ? `${leadsTotal} leads/mês${vendStr} → ${reunioes} reuniões → ${propostas} propostas → ${vendas} vendas = projeção de ${proj}.`
+    : 'Preencha os campos acima para ver sua projeção de funil.';
+
+  // ── Gap (baseado no total da empresa)
+  const gap = document.getElementById('calcGap');
+  if (meta > 0 && leadsTotal > 0 && vendasNec > 0) {
+    const diff = vendas - vendasNec;
+    gap.style.display = 'block';
+    if (diff < 0) {
+      gap.style.background = 'rgba(244,63,94,.14)'; gap.style.borderColor = 'rgba(244,63,94,.28)';
+      const porVendStr = vendedores > 1
+        ? ` — <strong>${leadsNecPorVend} por vendedor</strong> (${contatosNecDia > 0 ? Math.ceil(leadsNecPorVend/dias) : '—'}/dia/vend)`
+        : ` (${contatosNecDia}/dia)`;
+      gap.innerHTML = `⚠️ Para bater <strong>${fmt(meta)}</strong> a empresa precisa de <strong>${leadsNecTotal} leads/mês</strong>${porVendStr}. Faltam <strong>${leadsNecTotal - leadsTotal} leads</strong> no volume atual.`;
+    } else {
+      gap.style.background = 'rgba(16,185,129,.14)'; gap.style.borderColor = 'rgba(16,185,129,.28)';
+      gap.innerHTML = `✅ Com o volume atual a empresa <strong>supera a meta</strong> em <strong>${diff} ${diff === 1 ? 'venda' : 'vendas'}</strong> — ${fmt(diff * ticket)} a mais!`;
+    }
+  } else { gap.style.display = 'none'; }
+}
+calcFunnel();
+
+// ── CHARTS ──
+new Chart(document.getElementById('prospectingChart').getContext('2d'),{type:'bar',data:{labels:['Qualidade Lead','Vel. Conversão','Custo/Lead'],datasets:[{label:'Inbound',data:[85,60,40],backgroundColor:'rgba(14,165,233,.7)',borderColor:'#0ea5e9',borderWidth:1.5,borderRadius:4},{label:'Outbound',data:[65,80,75],backgroundColor:'rgba(16,185,129,.7)',borderColor:'#10b981',borderWidth:1.5,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#f1f5f9'}},x:{grid:{display:false}}},plugins:{legend:{position:'bottom'},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${c.raw}%`}}}}});
+new Chart(document.getElementById('npsChart').getContext('2d'),{type:'doughnut',data:{labels:['Promotores','Neutros','Detratores'],datasets:[{data:[65,20,15],backgroundColor:['rgba(16,185,129,.8)','rgba(245,158,11,.8)','rgba(244,63,94,.8)'],borderColor:['#10b981','#fbbf24','#f43f5e'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10}}},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw}%`}}}}});
+new Chart(document.getElementById('salesFunnelChart').getContext('2d'),{type:'bar',data:{labels:['Leads','Reuniões','Propostas','Vendas'],datasets:[{data:[1000,200,120,30],backgroundColor:['rgba(14,165,233,.6)','rgba(14,165,233,.72)','rgba(14,165,233,.85)','rgba(16,185,129,.9)'],borderColor:['#0ea5e9','#0ea5e9','#0ea5e9','#10b981'],borderWidth:1.5,borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'}},y:{grid:{display:false}}},plugins:{legend:{display:false}}}});
+
+// ── SPIN ──
+document.querySelectorAll('.sb').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const c=btn.nextElementSibling,a=btn.querySelector('.sa'),open=!c.classList.contains('hidden');
+    document.querySelectorAll('.sc').forEach(x=>x.classList.add('hidden'));
+    document.querySelectorAll('.sa').forEach(x=>x.style.transform='rotate(0deg)');
+    if(!open){c.classList.remove('hidden');a.style.transform='rotate(180deg)';}
+  });
+});
+
+// ── OBJECTIONS ──
+document.querySelectorAll('.ob').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const t=document.getElementById(btn.dataset.t),open=t.style.display!=='none';
+    document.querySelectorAll('.or').forEach(r=>r.style.display='none');
+    document.querySelectorAll('.ob').forEach(b=>b.classList.remove('active'));
+    if(!open){t.style.display='block';btn.classList.add('active');}
+  });
+});
+
+// ── STARS ──
+let rating=0;
+document.querySelectorAll('#starRating .star').forEach(s=>{
+  s.addEventListener('click',()=>{rating=parseInt(s.dataset.v);upStars();});
+  s.addEventListener('mouseover',()=>{const v=parseInt(s.dataset.v);document.querySelectorAll('#starRating .star').forEach(x=>x.textContent=parseInt(x.dataset.v)<=v?'★':'☆');});
+  s.addEventListener('mouseout',upStars);
+});
+function upStars(){document.querySelectorAll('#starRating .star').forEach(s=>{const on=parseInt(s.dataset.v)<=rating;s.textContent=on?'★':'☆';s.classList.toggle('on',on);});}
+document.getElementById('submitFeedbackBtn').addEventListener('click',()=>{
+  if(!rating){alert('Selecione uma nota.');return;}
+  const body=`Novo feedback do Guia Interativo de Vendas.\n\nNota: ${rating}/5\n\nComentários:\n${document.getElementById('suggestions').value}`;
+  window.location.href=`mailto:fernandoandrademuniz@gmail.com?subject=${encodeURIComponent('Feedback – Guia Interativo de Vendas')}&body=${encodeURIComponent(body)}`;
+  setTimeout(()=>{document.getElementById('feedbackForm').style.display='none';document.getElementById('feedbackThanks').style.display='block';},500);
+});
+
+// ── SCRIPTS MODAL ──
+const sm=document.getElementById('scriptsModal');
+const openSM=()=>sm.classList.remove('hm');
+const closeSM=()=>sm.classList.add('hm');
+['openScriptsBtn','openScriptsNav','openScriptsHero'].forEach(id=>document.getElementById(id)?.addEventListener('click',openSM));
+document.getElementById('closeScriptsBtn').addEventListener('click',closeSM);
+sm.addEventListener('click',e=>{if(e.target===sm)closeSM();});
+document.querySelectorAll('#scriptTabsNav .st').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('#scriptTabsNav .st').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.sc-c').forEach(c=>c.style.display='none');
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.t).style.display='block';
+  });
+});
+
+// ── SCROLL PROGRESS + NAV ──
+window.addEventListener('scroll',()=>{
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('scroll-progress').style.width=(window.scrollY/max*100)+'%';
+  let cur='';
+  ['m1','m2','m3','m4','m5','m6'].forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-150)cur=id;});
+  document.querySelectorAll('.nav-pill[href]').forEach(p=>p.classList.toggle('active',p.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+loadProfile();
+</script>
+</body>
+</html>
